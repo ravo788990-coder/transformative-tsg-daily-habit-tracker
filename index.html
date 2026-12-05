@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f1e9">
+  <meta name="description" content="A simple, beautiful habit tracker by Transformative TSG. Small Habits. Big Changes.">
+  <title>Daily Habit Tracker | Transformative TSG</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Transformative TSG home">
+        <span class="brand-mark">TSG</span>
+        <span class="brand-copy"><strong>TRANSFORMATIVE</strong><small>TOOLS FOR GROWTH</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-view="today"><span>◷</span> Today</button>
+        <button class="nav-link" data-view="week"><span>▦</span> This week</button>
+        <button class="nav-link" data-view="month"><span>▤</span> This month</button>
+      </nav>
+      <div class="sidebar-note">
+        <span class="eyebrow">A LITTLE REMINDER</span>
+        <p>Progress is built one small action at a time.</p>
+        <span class="note-star">✳</span>
+      </div>
+      <div class="sidebar-footer">SMALL HABITS. BIG CHANGES.</div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+        <div>
+          <span class="eyebrow" id="todayLabel">YOUR PERSONAL SPACE</span>
+          <h1 id="pageTitle">Today, made intentional.</h1>
+        </div>
+        <div class="top-actions">
+          <button class="icon-button" id="themeToggle" title="Toggle dark mode" aria-label="Toggle dark mode">◐</button>
+          <div class="avatar">T</div>
+        </div>
+      </header>
+
+      <section class="welcome-row">
+        <div>
+          <p class="muted" id="friendlyDate">A fresh chance to show up for yourself.</p>
+          <h2>Small steps count. <span>Keep going.</span></h2>
+        </div>
+        <button class="primary-button" id="addHabitTop">＋ Add a habit</button>
+      </section>
+
+      <section class="overview-grid" aria-label="Daily overview">
+        <article class="progress-card">
+          <div class="card-heading">
+            <div><span class="eyebrow">YOUR DAILY PROGRESS</span><h3>You're showing up.</h3></div>
+            <span class="sparkle">✳</span>
+          </div>
+          <div class="progress-content">
+            <div class="progress-ring" id="progressRing" role="img" aria-label="0 percent complete">
+              <div class="ring-inner"><strong id="progressPercent">0%</strong><small>COMPLETE</small></div>
+            </div>
+            <div class="progress-stats">
+              <div><strong id="completedCount">0</strong><span>Completed</span></div>
+              <div><strong id="totalCount">0</strong><span>Total habits</span></div>
+              <p id="progressMessage">Start with one small win today.</p>
+            </div>
+          </div>
+        </article>
+        <article class="quote-card">
+          <span class="eyebrow">A THOUGHT FOR TODAY</span>
+          <div class="quote-mark">“</div>
+          <blockquote id="dailyQuote">You don't have to do everything. Just begin with one thing.</blockquote>
+          <span class="quote-author">YOUR DAILY REMINDER</span>
+          <div class="quote-decoration">✳</div>
+        </article>
+      </section>
+
+      <section class="habits-section" id="todayView">
+        <div class="section-heading">
+          <div><span class="eyebrow">YOUR ROUTINE</span><h2>Today's habits</h2><p class="muted">Choose your habits, then check them off as you go.</p></div>
+          <button class="text-button" id="addHabitInline">＋ New habit</button>
+        </div>
+        <div class="habit-list" id="habitList"></div>
+        <div class="empty-state" id="emptyState">
+          <div class="empty-icon">✳</div>
+          <h3>Your routine starts here.</h3>
+          <p>Add a habit you'd like to make part of your day.</p>
+          <button class="primary-button" id="emptyAdd">＋ Create your first habit</button>
+        </div>
+      </section>
+
+      <section class="habits-section hidden" id="weekView">
+        <div class="section-heading"><div><span class="eyebrow">YOUR CONSISTENCY</span><h2>This week</h2><p class="muted">A gentle overview of your daily progress.</p></div></div>
+        <div class="week-grid" id="weekGrid"></div>
+        <div class="summary-panel"><span class="eyebrow">WEEKLY SUMMARY</span><div class="summary-number" id="weekPercent">0%</div><p id="weekSummary">Your week is ready for a fresh start.</p></div>
+      </section>
+
+      <section class="habits-section hidden" id="monthView">
+        <div class="section-heading"><div><span class="eyebrow">THE BIGGER PICTURE</span><h2>This month</h2><p class="muted">Notice the effort you're putting in, day by day.</p></div></div>
+        <div class="month-card">
+          <div class="month-title"><button class="icon-button" id="prevMonth" aria-label="Previous month">‹</button><h3 id="monthName"></h3><button class="icon-button" id="nextMonth" aria-label="Next month">›</button></div>
+          <div class="calendar-grid calendar-head"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+          <div class="calendar-grid" id="calendarGrid"></div>
+          <div class="calendar-legend"><span><i class="legend-dot done"></i> Habits completed</span><span><i class="legend-dot today-dot"></i> Today</span></div>
+        </div>
+        <div class="summary-panel"><span class="eyebrow">MONTHLY COMPLETION</span><div class="summary-number" id="monthPercent">0%</div><p id="monthSummary">Every check-in is a step forward.</p></div>
+      </section>
+
+      <footer class="app-footer">
+        <span>TRANSFORMATIVE TSG</span>
+        <p>Transform your mind. Upgrade your life. Build your future.</p>
+      </footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="habitModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <form class="modal" id="habitForm">
+      <button type="button" class="modal-close" id="closeModal" aria-label="Close">×</button>
+      <span class="eyebrow">MAKE IT A ROUTINE</span>
+      <h2 id="modalTitle">Add a habit</h2>
+      <p class="muted">Keep it simple. Choose one action you can repeat.</p>
+      <label for="habitName">Habit name</label>
+      <input id="habitName" maxlength="48" placeholder="e.g. Read for 10 minutes" required>
+      <label for="habitCategory">Category</label>
+      <select id="habitCategory">
+        <option>Personal growth</option><option>Health</option><option>Fitness</option>
+        <option>Productivity</option><option>Learning</option><option>Lifestyle</option>
+      </select>
+      <div class="modal-actions"><button type="button" class="secondary-button" id="cancelModal">Cancel</button><button class="primary-button" type="submit">Save habit</button></div>
+    </form>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
