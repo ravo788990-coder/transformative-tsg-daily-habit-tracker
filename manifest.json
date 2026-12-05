@@ -1,0 +1,19 @@
+{
+  "name": "Transformative TSG Daily Habit Tracker",
+  "short_name": "TSG Habits",
+  "description": "Small Habits. Big Changes.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f1e9",
+  "theme_color": "#f5f1e9",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
